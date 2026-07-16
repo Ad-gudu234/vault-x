@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join Space | VaultX</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="./assets/style.css">
+    <link rel="icon" type="png/image" sizes="560x560" href="./assets/vaultx.png">
+</head>
+<body>
+    <canvas id="netCanvas"></canvas>
+    <div class="scanlines"></div>
+    <div class="vignette"></div>
+
+    <header class="app-header">
+        <a href="index.html" class="brand-logo">
+            <div class="logo-icon-box"><i class="fa-solid fa-chevron-left" style="font-size:1rem;"></i></div>
+            <div class="logo-text">Vault - <span>X</span></div>
+        </a>
+        <div class="status-pill"><span class="dot"></span> Live</div>
+    </header>
+
+    <main class="app-container">
+        <section id="accessGate" class="glass-panel" style="text-align:center;">
+            <div class="card-icon" style="margin:0 auto 20px;width:56px;height:56px;font-size:1.4rem;">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <h2 style="font-family:var(--font-display);margin-bottom:8px;">Enter gateway</h2>
+            <p style="color:var(--text-sub);margin-bottom:26px;font-size:0.9rem;">Input the 4-digit session key.</p>
+
+            <input type="text" id="joinCodeInput" class="input-field" maxlength="4" placeholder="0000" inputmode="numeric" pattern="\d*">
+            <button class="btn-main" style="width:100%;" id="connectBtn" onclick="validateAndJoin()">
+                <i class="fa-solid fa-plug"></i> Connect
+            </button>
+        </section>
+
+        <section id="receiverView" class="glass-panel hidden">
+            <div class="session-row">
+                <h3>Session: <span id="displayCode">----</span></h3>
+                <div class="status-pill" style="padding:5px 12px;">● Secure</div>
+            </div>
+
+            <div class="note-box" id="receivedNote"></div>
+
+            <button class="btn-ghost copy-trigger" onclick="copyReceivedText()">
+                <i class="fa-regular fa-copy"></i> Copy text
+            </button>
+
+            <div id="fileDownloadArea" class="file-download-area hidden">
+                <div class="file-info-row">
+                    <i class="fa-solid fa-file-arrow-down"></i>
+                    <strong id="receivedFileName">filename.zip</strong>
+                </div>
+                <a href="#" id="downloadBtn" class="btn-main" style="display:block;text-align:center;text-decoration:none;">
+                    <i class="fa-solid fa-download"></i> Download file
+                </a>
+            </div>
+        </section>
+
+        <section id="errorView" class="glass-panel hidden">
+            <div class="error-box">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <h3 style="font-family:var(--font-display);margin-bottom:8px;">Session unavailable</h3>
+                <p id="errorMessage">This code doesn't match an active session.</p>
+                <button class="btn-ghost" style="margin-top:20px;" onclick="resetGate()">Try another key</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        Developed by an Internal Project By <a href="https://www.linkedin.com/in/subhrajeet-behera/" target="_blank">Subhrajeet Behera</a>
+    </footer>
+
+    <script src="./assets/app.js"></script>
+    <script src="./assets/receiver.js"></script>
+</body>
+</html>

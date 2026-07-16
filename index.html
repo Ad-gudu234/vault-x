@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VaultX | Secure Ephemeral Transfer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="./assets/style.css">
+    <link rel="icon" type="png/image" sizes="560x560" href="./assets/vaultx.png">
+    <meta name="description" content="Share files and text securely without login or signup. Create a private space to send data instantly with no footprint.">
+    <meta name="robots" content="index, follow">
+</head>
+<body>
+    <canvas id="netCanvas"></canvas>
+    <div class="scanlines"></div>
+    <div class="vignette"></div>
+
+    <header class="app-header">
+        <div class="brand-logo">
+            <div class="logo-icon-box"><i class="fa-solid fa-fingerprint"></i></div>
+            <div class="logo-text">Vault - <span>X</span></div>
+        </div>
+        <div class="status-pill"><span class="dot"></span> Channel Encrypted</div>
+    </header>
+
+    <main class="app-container">
+        <div class="split-view">
+            <div class="hero-text">
+                <div class="panel-eyebrow">Zero footprint · 15 min TTL</div>
+                <h1>Data transfer,<br><em>reimagined</em>.</h1>
+                <p>No login. No trace. Spin up a private space, drop in text or a file, and hand over a 4-digit key. Everything self-destructs in fifteen minutes — guaranteed.</p>
+                <div class="hero-meta">
+                    <div><b>0</b> accounts required</div>
+                    <div><b>15:00</b> session lifespan</div>
+                    <div><b>AES-256</b> in transit</div>
+                </div>
+            </div>
+
+            <div class="action-grid">
+                <a href="createenv.html" class="action-card">
+                    <div class="card-icon"><i class="fa-solid fa-tower-broadcast"></i></div>
+                    <div class="card-info">
+                        <h3>Create Space</h3>
+                        <p>Start a new secure session</p>
+                    </div>
+                    <i class="fa-solid fa-chevron-right card-chevron"></i>
+                </a>
+
+                <a href="joinenv.html" class="action-card">
+                    <div class="card-icon"><i class="fa-solid fa-door-open"></i></div>
+                    <div class="card-info">
+                        <h3>Join Space</h3>
+                        <p>Enter an existing 4-digit code</p>
+                    </div>
+                    <i class="fa-solid fa-chevron-right card-chevron"></i>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="app-footer">
+        Developed by <a href="https://www.linkedin.com/in/subhrajeet-behera/" target="_blank">Subhrajeet Behera</a>
+    </footer>
+
+    <script src="./assets/app.js"></script>
+</body>
+</html>

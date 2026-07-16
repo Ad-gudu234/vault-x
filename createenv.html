@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Space | VaultX</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="./assets/style.css">
+    <link rel="icon" type="png/image" sizes="560x560" href="./assets/vaultx.png">
+</head>
+<body>
+    <canvas id="netCanvas"></canvas>
+    <div class="scanlines"></div>
+    <div class="vignette"></div>
+
+    <header class="app-header">
+        <a href="index.html" class="brand-logo">
+            <div class="logo-icon-box"><i class="fa-solid fa-chevron-left" style="font-size:1rem;"></i></div>
+            <div class="logo-text">Vault - <span>X</span></div>
+        </a>
+        <div class="status-pill"><span class="dot"></span> Live</div>
+    </header>
+
+    <main class="app-container">
+        <section class="glass-panel">
+            <div class="panel-eyebrow">Session key</div>
+
+            <div class="code-display">
+                <div class="code-frame" id="envCode">
+                    <span class="code-digit">-</span><span class="code-digit">-</span><span class="code-digit">-</span><span class="code-digit">-</span>
+                </div>
+                <div class="code-meta-row">
+                    <span class="timer-chip"><i class="fa-solid fa-clock"></i> <span id="timer">15:00</span></span>
+                    <button class="copy-chip" onclick="copyCode()"><i class="fa-solid fa-copy"></i> Copy</button>
+                </div>
+            </div>
+
+            <div id="inputState">
+                <textarea id="noteInput" class="secure-input" placeholder="Type your secure message..."></textarea>
+
+                <div class="row-flex">
+                    <label class="btn-attach">
+                        <i class="fa-solid fa-paperclip"></i> <span id="fileNameDisplay">Attach</span>
+                        <input type="file" id="fileInput" hidden onchange="handleFileSelect(this)">
+                    </label>
+                    <button class="btn-main flex-2" id="broadcastBtn" onclick="startLiveSession()">
+                        <i class="fa-solid fa-satellite-dish"></i> Broadcast
+                    </button>
+                </div>
+            </div>
+
+            <div id="liveState" class="state-live hidden">
+                <div class="pulse-check"><i class="fa-solid fa-check"></i></div>
+                <h3>Data is live</h3>
+                <p>Share the key above — the recipient can pull this data until the timer runs out.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        Developed by an Internal Project By <a href="https://www.linkedin.com/in/subhrajeet-behera/" target="_blank">Subhrajeet Behera</a>
+    </footer>
+
+    <script src="./assets/app.js"></script>
+    <script>
+    const generatedCode = String(Math.floor(1000 + Math.random() * 9999));
+
+    window.addEventListener('DOMContentLoaded', () => {
+        decodeReveal(document.getElementById('envCode'), generatedCode, { duration: 900 });
+    });
+
+    function copyCode() {
+        navigator.clipboard.writeText(generatedCode);
+        toast('Session key copied');
+    }
+
+    let selectedFile = null;
+    function handleFileSelect(input) {
+        if (input.files[0]) {
+            selectedFile = input.files[0];
+            const name = input.files[0].name;
+            document.getElementById('fileNameDisplay').innerText = name.length > 14 ? name.substring(0, 14) + '…' : name;
+        }
+    }
+
+    async function startLiveSession() {
+        const noteText = document.getElementById('noteInput').value;
+        const btn = document.getElementById('broadcastBtn');
+
+        if (!noteText && !selectedFile) {
+            toast('Add a note or attach a file first');
+            return;
+        }
+
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Creating...';
+        btn.disabled = true;
+
+        const formData = new FormData();
+        formData.append('code', generatedCode);
+        formData.append('note', noteText);
+        if (selectedFile) formData.append('file', selectedFile);
+
+        try {
+            const response = await fetch('save_room.php', { method: 'POST', body: formData });
+            const result = await response.json();
+
+            if (result.status === 'success') {
+                document.getElementById('inputState').classList.add('hidden');
+                document.getElementById('liveState').classList.remove('hidden');
+                startTimer(15 * 60);
+            } else {
+                toast('Error: ' + (result.message || 'could not create session'));
+                btn.innerHTML = '<i class="fa-solid fa-satellite-dish"></i> Broadcast';
+                btn.disabled = false;
+            }
+        } catch (error) {
+            console.error(error);
+            toast('Connection failed — check your PHP server');
+            btn.innerHTML = '<i class="fa-solid fa-satellite-dish"></i> Broadcast';
+            btn.disabled = false;
+        }
+    }
+
+    function startTimer(duration) {
+        let timer = duration;
+        const el = document.getElementById('timer');
+        const interval = setInterval(() => {
+            const minutes = Math.floor(timer / 60);
+            const seconds = timer % 60;
+            el.textContent = minutes + ':' + (seconds < 10 ? '0' + seconds : seconds);
+            if (--timer < 0) {
+                clearInterval(interval);
+                toast('Session expired');
+                setTimeout(() => location.reload(), 1200);
+            }
+        }, 1000);
+    }
+    </script>
+</body>
+</html>
